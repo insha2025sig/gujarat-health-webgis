@@ -1,0 +1,15 @@
+District polygons: 33 | facility rows: 33 | workforce rows: 33 | hospital points: 1490
+Crosswalk: all 33 shapefile names matched exactly one facility row and one workforce row.
+Reprojected extent (lon/lat): 68.178,20.119 -> 74.476,24.713   (state outline: 68.133,20.121 -> 74.478,24.727)
+Total district area: 183,322 km2 (equal-area calculation on WGS84)
+Spatial join: 1488 of 1490 points fall inside a district polygon; 2 do not.
+  0 boundary/coast points snapped to the nearest district (<=2 km, flagged in 'join_method'); 2 left unassigned (district = null).
+    unassigned: Kaka Ba Hospital (24.6559,72.7758) nearest=BANAS KANTHA 23.3 km
+    unassigned: Kesar Surgical And Maternity Hospital - Vadodara (24.5854,73.7125) nearest=SABAR KANTHA 55.6 km
+Points inside the Gujarat state outline: 1488 of 1490
+Directory 'District' text disagrees with the spatial join for 133 points (spatial join is used on the map).
+Duplicate coordinates: 767 points share an identical lat/lon with another point (likely pincode/locality geocoding) -> map uses clustering.
+Mapped hospital points per district: Ahmadabad=396, Vadodara=170, Surat=117, Rajkot=107, Mahesana=71, Kheda=62, Anand=49, Banas Kantha=48, Kachchh=47, Valsad=45, Panch Mahals=44, Bhavnagar=39, Sabar Kantha=38, Bharuch=32, Navsari=32, Jamnagar=22, Gandhinagar=21, Dahod=18, Mahisagar=14, Surendranagar=14, Junagadh=14, Amreli=14, Gir Somnath=13, Devbhumi Dwarka=8, Porbandar=8, Morbi=8, Arvalli=7, Tapi=7, Chhotaudepur=7, Patan=6, Narmada=5, Dangs=3, Botad=2
+Districts with zero mapped points: 0  -> these mean 'no records in the supplied directory', NOT 'no hospitals'.
+Statewide totals: DH=19, SDH=54, CHC=345, PHC=1,477, UPHC=337, UCHC=17, SC=9,231, TOTAL=11,480, doc_shortfall=2,419, nur_shortfall=1,422, par_shortfall=1,840
+Output sizes: districts.geojson 321 KB, hospitals.geojson 398 KB

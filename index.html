@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoHealth Gujarat – Healthcare Infrastructure &amp; Workforce Dashboard</title>
+
+<!-- Libraries (pinned versions, loaded from cdnjs). To work offline, download them into /libs and change these paths. -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.Default.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4v40M24 12c-8-1-12 3-12 6s5 4 12 3c-7 1-10 4-10 7s4 5 10 4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M24 12c8-1 12 3 12 6s-5 4-12 3c7 1 10 4 10 7s-4 5-10 4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="24" cy="6" r="3" fill="#fff"/></svg>
+    <div>
+      <h1>GEOHEALTH <span>– GUJARAT</span></h1>
+      <p>Spatial Assessment of Healthcare Infrastructure and Workforce</p>
+    </div>
+  </div>
+  <svg class="pulse" viewBox="0 0 200 40" aria-hidden="true"><polyline points="0,22 60,22 72,22 80,6 90,36 98,16 106,22 200,22" fill="none" stroke="#6fd3e0" stroke-width="1.6"/></svg>
+  <nav class="topnav">
+    <button class="navbtn active" id="navDash" type="button"><svg viewBox="0 0 20 20"><path d="M2 2h7v7H2zM11 2h7v4h-7zM11 8h7v10h-7zM2 11h7v7H2z" fill="currentColor"/></svg>Dashboard</button>
+    <button class="navbtn" id="navGallery" type="button"><svg viewBox="0 0 20 20"><path d="M2 4l5-2 6 2 5-2v14l-5 2-6-2-5 2z" fill="currentColor"/></svg>Map Gallery</button>
+    <button class="navbtn" id="navAbout" type="button"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9v5M10 6v1.5" stroke="currentColor" stroke-width="1.8"/></svg>About</button>
+    <button class="navbtn icon" id="navExport" type="button" title="Download district table (CSV)" aria-label="Download district table as CSV"><svg viewBox="0 0 20 20"><path d="M10 2v10m0 0l-4-4m4 4l4-4M3 14v3h14v-3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+  </nav>
+</header>
+
+<!-- ============ KPI ROW ============ -->
+<section class="kpis" aria-label="Key figures">
+  <div class="kpi c-blue"><svg viewBox="0 0 40 40"><path d="M20 3a10 10 0 0 0-10 10c0 8 10 16 10 16s10-8 10-16A10 10 0 0 0 20 3zm0 14a4 4 0 1 1 0-8 4 4 0 0 1 0 8z" fill="#1d6fb8"/><path d="M6 33h28" stroke="#1d6fb8" stroke-width="2"/></svg><div><span>Districts Covered</span><b id="kDistricts">–</b></div></div>
+  <div class="kpi c-purple"><svg viewBox="0 0 40 40"><path d="M8 35V8h24v27z" fill="none" stroke="#7b4fb0" stroke-width="2.4"/><path d="M17 35v-7h6v7M13 13h5v5h-5zM22 13h5v5h-5zM13 21h5v5h-5zM22 21h5v5h-5z" fill="#7b4fb0"/></svg><div><span>Mapped Hospital Records</span><b id="kHosp">–</b><small id="kHospSub"></small></div></div>
+  <div class="kpi c-green"><svg viewBox="0 0 40 40"><path d="M5 18L20 6l15 12v16H5z" fill="none" stroke="#1b9a74" stroke-width="2.4"/><path d="M17 17h6v4h4v6h-4v4h-6v-4h-4v-6h4z" fill="#1b9a74"/></svg><div><span>Primary Health Centres (PHC)</span><b id="kPHC">–</b></div></div>
+  <div class="kpi c-orange"><svg viewBox="0 0 40 40"><path d="M5 18L20 6l15 12v16H5z" fill="none" stroke="#d9702b" stroke-width="2.4"/><path d="M17 17h6v4h4v6h-4v4h-6v-4h-4v-6h4z" fill="#d9702b"/></svg><div><span>Community Health Centres (CHC)</span><b id="kCHC">–</b></div></div>
+  <div class="kpi wide">
+    <div class="kpi-head"><svg viewBox="0 0 40 40"><circle cx="13" cy="12" r="5" fill="#5b4b9a"/><circle cx="27" cy="12" r="5" fill="#5b4b9a"/><path d="M3 32c0-8 5-11 10-11s10 3 10 11zM17 32c0-8 5-11 10-11s10 3 10 11z" fill="#5b4b9a"/></svg><span>Workforce Shortfall (Statewide)</span></div>
+    <div class="kpi-trio">
+      <div><label>Doctors</label><b id="kDoc" class="t-red">–</b></div>
+      <div><label>Nurses</label><b id="kNur" class="t-amber">–</b></div>
+      <div><label>Paramedics</label><b id="kPar" class="t-purple">–</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MAIN GRID ============ -->
+<main class="grid">
+
+  <!-- ---- Left: map controls ---- -->
+  <aside class="panel controls" aria-label="Map controls">
+    <h2 class="ph"><svg viewBox="0 0 20 20"><path d="M3 16V8h3v8zM8.5 16V3h3v13zM14 16v-5h3v5z" fill="currentColor"/></svg>Map Controls</h2>
+    <div class="viewlist" id="viewList" role="group" aria-label="Map view"></div>
+
+    <div class="suboptions" id="subOptions" hidden></div>
+
+    <div class="switches">
+      <label><input type="checkbox" id="swPoints"> Hospital points overlay</label>
+      <label><input type="checkbox" id="swLabels" checked> District labels</label>
+      <label>Basemap
+        <select id="selBase"><option value="plain">Plain (no internet needed)</option><option value="osm">OpenStreetMap (online)</option><option value="carto">Light grey – CARTO (online)</option></select>
+      </label>
+    </div>
+
+    <div class="selbox">
+      <h3><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg>Select District</h3>
+      <select id="selDistrict" aria-label="Select district"></select>
+    </div>
+    <button class="resetbtn" id="btnReset" type="button"><svg viewBox="0 0 20 20"><path d="M16 10a6 6 0 1 1-2-4.5M16 3v4h-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Reset View</button>
+  </aside>
+
+  <!-- ---- Centre: map ---- -->
+  <section class="panel mapwrap">
+    <div id="map" role="application" aria-label="Interactive map of Gujarat"></div>
+    <div id="mapError" class="maperror" hidden></div>
+  </section>
+
+  <!-- ---- Right: district profile ---- -->
+  <aside class="panel profile" aria-live="polite">
+    <h2 class="ph"><svg viewBox="0 0 20 20"><path d="M3 17V7l5-3 5 3v10M13 17V9l4 2v6M6 9h2M6 12h2M6 15h2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Selected District Profile</h2>
+    <div id="profileBody"></div>
+  </aside>
+
+  <!-- ---- Bottom: charts ---- -->
+  <div class="charts">
+  <section class="panel chartpanel c1">
+    <div class="ch-head">
+      <h2 class="ph"><svg viewBox="0 0 20 20"><path d="M3 16V8h3v8zM8.5 16V3h3v13zM14 16v-5h3v5z" fill="currentColor"/></svg>Healthcare Facility Distribution by District</h2>
+      <div class="ch-tools">
+        <label>Show <select id="facTop"><option>5</option><option selected>8</option><option>12</option><option>33</option></select></label>
+        <label class="chk"><input type="checkbox" id="facSC" checked> Sub-Centres</label>
+      </div>
+    </div>
+    <div class="chartbox"><canvas id="chFac"></canvas></div>
+  </section>
+  <section class="panel chartpanel c2">
+    <div class="ch-head">
+      <h2 class="ph"><svg viewBox="0 0 20 20"><circle cx="7" cy="6" r="3" fill="currentColor"/><circle cx="14" cy="6" r="3" fill="currentColor"/><path d="M1 16c0-4 3-6 6-6s6 2 6 6zM11 16c0-3 1.5-5 4-5s4 2 4 5z" fill="currentColor"/></svg>Health Workforce Shortfall by District</h2>
+      <div class="ch-tools">
+        <label>Rank by <select id="wfSort"><option value="doc">Doctors</option><option value="nur">Nurses</option><option value="par">Paramedics</option></select></label>
+        <label>Show <select id="wfTop"><option>5</option><option selected>8</option><option>12</option><option>33</option></select></label>
+        <label>Unit <select id="wfMode"><option value="count">Number</option><option value="pct">% of sanctioned</option></select></label>
+      </div>
+    </div>
+    <div class="chartbox"><canvas id="chWf"></canvas></div>
+  </section>
+  </div>
+</main>
+
+<footer class="foot">
+  Sources: CAG Gujarat Performance Audit (facility counts: Appendix 1.2; workforce: Appendices 2.1–2.3; reference dates not stated) · supplied hospital directory (1,490 coordinate-screened records – not a complete inventory) · district boundary: supplied LGD-coded shapefile.
+  Counts are not population-normalised. Mapped hospital points are shown separately from official facility totals.
+</footer>
+
+<!-- ============ MODALS ============ -->
+<div class="modal" id="modalGallery" hidden role="dialog" aria-modal="true" aria-label="Map gallery">
+  <div class="modal-card wide"><button class="x" data-close aria-label="Close">×</button>
+    <h2>Map Gallery</h2><p class="muted">Every thematic view at once. Click a map to open it on the dashboard.</p>
+    <div class="gallery" id="galleryGrid"></div>
+  </div>
+</div>
+<div class="modal" id="modalAbout" hidden role="dialog" aria-modal="true" aria-label="About">
+  <div class="modal-card"><button class="x" data-close aria-label="Close">×</button>
+    <h2>About this dashboard</h2>
+    <p>GeoHealth Gujarat joins three layers: <b>33 district polygons</b>, <b>1,490 geocoded hospital-directory points</b>, and <b>district tables</b> of public-facility counts and workforce shortfall (CAG Gujarat performance audit).</p>
+    <h3>How to read it</h3>
+    <ul>
+      <li><b>Mapped records</b> are the supplied directory points that passed coordinate screening. They are <u>not</u> a census of hospitals and are never added to the official PHC/CHC/DH… totals.</li>
+      <li>The district of every point comes from a <b>spatial join</b> (point-in-polygon), not from the directory’s own text.</li>
+      <li><b>Concentration</b> shows where the supplied records cluster; it does not measure access, demand or service coverage. Many records share identical coordinates (locality geocoding), so zoom in to separate them.</li>
+      <li><b>Shortfall</b> = sanctioned − in position, as reported. Counts are not rates; switch to “% of sanctioned” to compare districts of different size.</li>
+      <li><b>Density</b> = facilities ÷ district area (per 100 km²). It ignores population, roads and capacity.</li>
+      <li>Facility and workforce tables come from different appendices and may refer to different periods.</li>
+    </ul>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
